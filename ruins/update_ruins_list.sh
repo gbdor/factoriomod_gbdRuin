@@ -6,7 +6,7 @@ set -o pipefail
 shopt -s nullglob
 
 BASE_DIR="."
-MV_COMMAND=(echo mv --verbose)
+MV_COMMAND=(mv --verbose)
 
 
 normalize() {
@@ -39,7 +39,7 @@ safe_mv() {
 # --------------------------------------------------
 
 for dir in ./*/; do
-    
+
     # Skip if no lua files
     lua_files=("$dir"*.lua)
     [ ${#lua_files[@]} -gt 0 ] || continue
