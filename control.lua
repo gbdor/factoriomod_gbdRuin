@@ -1,40 +1,4 @@
-local small_ruins = {
-  require("ruins/gbd-TEMPLATE"),
-
-}
-local small_ruins_RPGsystem = {
-}
-local small_ruins_angelsrefining = {
-}
-local small_ruins_robotarmy = {
-}
-local medium_ruins = {
-}
-local medium_ruins_RPGsystem = {
-}
-local medium_ruins_angelspetrochem = {
-}
-local medium_ruins_angelsrefining = {
-}
-local medium_ruins_robotarmy = {
-}
-local medium_ruins_Aircraft = {
-}
-local large_ruins = {
-}
-local large_ruins_RPGsystem = {
-}
-local large_ruins_angelspetrochem = {
-}
-local large_ruins_angelsrefining = {
-}
-local large_ruins_angelssmelting = {
-}
-local large_ruins_angelsrefining_angelspetrochem = {
-
-}
-local large_ruins_RPGsystem_angelspetrochem = {
-}
+require("ruins/ruins-index")
 
 local ruins_attached_to = {}
 local max_tick_attach_retry = nil
@@ -49,64 +13,6 @@ local function add_ruins_to_set(base_ruins)
   end
   for _, ruin in pairs(large_ruins) do
     table.insert(base_ruins.large, ruin)
-  end
-  if storage.RPGsystem then
-    for _, ruin in pairs(small_ruins_RPGsystem) do
-      table.insert(base_ruins.small, ruin)
-    end
-    for _, ruin in pairs(medium_ruins_RPGsystem) do
-      table.insert(base_ruins.medium, ruin)
-    end
-    for _, ruin in pairs(large_ruins_RPGsystem) do
-      table.insert(base_ruins.large, ruin)
-    end
-  end
-  if storage.angelspetrochem then
-    for _, ruin in pairs(medium_ruins_angelspetrochem) do
-      table.insert(base_ruins.medium, ruin)
-    end
-    for _, ruin in pairs(large_ruins_angelspetrochem) do
-      table.insert(base_ruins.large, ruin)
-    end
-  end
-  if storage.angelsrefining then
-    for _, ruin in pairs(small_ruins_angelsrefining) do
-      table.insert(base_ruins.small, ruin)
-    end
-    for _, ruin in pairs(medium_ruins_angelsrefining) do
-      table.insert(base_ruins.medium, ruin)
-    end
-    for _, ruin in pairs(large_ruins_angelsrefining) do
-      table.insert(base_ruins.large, ruin)
-    end
-  end
-  if storage.robotarmy then
-    for _, ruin in pairs(small_ruins_robotarmy) do
-      table.insert(base_ruins.small, ruin)
-    end
-    for _, ruin in pairs(medium_ruins_robotarmy) do
-      table.insert(base_ruins.medium, ruin)
-    end
-  end
-  if storage.Aircraft then
-    for _, ruin in pairs(medium_ruins_Aircraft) do
-      table.insert(base_ruins.medium, ruin)
-    end
-  end
-  if storage.angelssmelting then
-    for _, ruin in pairs(large_ruins_angelssmelting) do
-      table.insert(base_ruins.large, ruin)
-    end
-  end
-  if storage.angelsrefining and storage.angelspetrochem then
-    for _, ruin in pairs(large_ruins_angelsrefining_angelspetrochem) do
-      table.insert(base_ruins.large, ruin)
-    end
-  end
-  if storage.RPGsystem and storage.angelspetrochem then
-    for _, ruin in pairs(large_ruins_RPGsystem_angelspetrochem) do
-      table.insert(base_ruins.large, ruin)
-    end
   end
 
   replace_entity_name_in_all_ruins(base_ruins, "sand-rock-big", "big-sand-rock")
