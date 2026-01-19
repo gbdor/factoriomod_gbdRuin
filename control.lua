@@ -38,7 +38,7 @@ local ruins_attached_to = {}
 local max_tick_attach_retry = nil
 
 local function add_ruins_to_set(base_ruins)
-  -- Add the silly ruins to the existing ruins.
+  -- Add the gbd ruins to the existing ruins.
   for _, ruin in pairs(small_ruins) do
     table.insert(base_ruins.small, ruin)
   end
@@ -122,12 +122,12 @@ local function make_ruin_set()
 
   add_ruins_to_set(base_ruins)
 
-  -- Provide the extended and modified ruin set as the "silly" set.
-  remote.call("AbandonedRuins", "add_ruin_sets", "silly", base_ruins)
+  -- Provide the extended and modified ruin set as the "gbd" set.
+  remote.call("AbandonedRuins", "add_ruin_sets", "gbd", base_ruins)
 end
 
 local function ruinset_contains_self(current_ruins)
-  local startswith = "silly-"
+  local startswith = "gbdruins-"
   for _, ruin in pairs(current_ruins["large"]) do
     if ruin.name and ruin.name:sub(1,#startswith) == startswith then
       return true
@@ -155,7 +155,7 @@ local function handle_on_tick(event)
   end
 
   local current_set = settings.global["current-ruin-set"].value
-  if current_set == "base" or current_set == "silly" or ruins_attached_to[current_set] or (not settings.global["SillyRuins-attach-to-current-set"].value) then
+  if current_set == "base" or current_set == "gbd" or ruins_attached_to[current_set] or (not settings.global["gbdruins-attach-to-current-set"].value) then
     max_tick_attach_retry = nil
     script.on_event(defines.events.on_tick, nil)
     return
@@ -178,7 +178,7 @@ end
 
 local function attach_ruin_set(should_delay)
   local current_set = settings.global["current-ruin-set"].value
-  if current_set == "base" or current_set == "silly" or ruins_attached_to[current_set] then
+  if current_set == "base" or current_set == "gbd" or ruins_attached_to[current_set] then
     return
   end
 
@@ -205,7 +205,7 @@ local function detach_from_all()
     local ruins = remote.call("AbandonedRuins", "get_ruin_set", ruin_set)
     for _, size in pairs({"small", "medium", "large"}) do
       for key, ruin in pairs(ruins[size]) do
-        if ruin.name and ruin.name:sub(1,#"silly-") == "silly-" then
+        if ruin.name and ruin.name:sub(1,#"gbdruins-") == "gbdruins-" then
           ruins[size][key] = nil
         end
       end
@@ -216,13 +216,13 @@ local function detach_from_all()
 end
 
 local function handle_on_mod_setting_changed(event)
-  if event.setting == "SillyRuins-attach-to-current-set" or event.setting == "current-ruin-set" then
+  if event.setting == "gbdruins-attach-to-current-set" or event.setting == "current-ruin-set" then
     max_tick_attach_retry = nil
     script.on_event(defines.events.on_tick, nil)
-    if (not settings.global["SillyRuins-attach-to-current-set"].value) or (not ruins_attached_to[settings.global["current-ruin-set"].value]) then
+    if (not settings.global["gbdruins-attach-to-current-set"].value) or (not ruins_attached_to[settings.global["current-ruin-set"].value]) then
       detach_from_all()
     end
-    if settings.global["SillyRuins-attach-to-current-set"].value then
+    if settings.global["gbdruins-attach-to-current-set"].value then
       attach_ruin_set()
     end
   end
@@ -240,7 +240,7 @@ end
 local function handle_on_init()
   make_optional_modlist()
   make_ruin_set()
-  if settings.global["SillyRuins-attach-to-current-set"].value then
+  if settings.global["gbdruins-attach-to-current-set"].value then
     local should_delay = true
     attach_ruin_set(should_delay)
   end
@@ -248,7 +248,7 @@ end
 
 local function handle_on_load()
   make_ruin_set()
-  if settings.global["SillyRuins-attach-to-current-set"].value then
+  if settings.global["gbdruins-attach-to-current-set"].value then
     local should_delay = true
     attach_ruin_set(should_delay)
   end

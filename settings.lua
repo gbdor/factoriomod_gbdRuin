@@ -4,7 +4,7 @@ data.raw["string-setting"]["current-ruin-set"].default_value = "silly" -- and se
 data:extend({
   {
     type = "bool-setting",
-    name = "SillyRuins-attach-to-current-set",
+    name = "gbdruins-attach-to-current-set",
     setting_type = "runtime-global",
     default_value = false,
     order = "a",
