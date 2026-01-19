@@ -1,0 +1,17 @@
+---------------------------------------------------------------------------------------------------
+Version: 0.3.0
+Date: 13. 08. 2025
+  Info:
+    - Switched external add_ruin_set() to add_ruin_sets()
+  Features:
+    - Option, off by default, to add the Silly ruin set to currently selected set. (except to Default set)
+---------------------------------------------------------------------------------------------------
+Version: 0.2.1
+Date: 22. 07. 2025
+  Info:
+    - Changed dependency to merged ruins mod: Abandoned Ruins - Updated (core)
+---------------------------------------------------------------------------------------------------
+Version: 0.2.0
+Date: 26. 02. 2025
+  Major Features:
+    - Updated to Factorio 2.0.
