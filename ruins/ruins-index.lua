@@ -1,8 +1,8 @@
-local large = {
+local _large = {
   require("./large/large_solar"),
 }
 
-local medium = {
+local _medium = {
   require("./medium/cooling_circle"),
   require("./medium/depolluter"),
   require("./medium/display"),
@@ -12,9 +12,14 @@ local medium = {
   require("./medium/nuke_lab"),
 }
 
-local small = {
+local _small = {
   require("./small/circle_pipe"),
   require("./small/space_trash"),
   require("./small/weird_inserters"),
 }
 
+return {
+  small=_small,
+  medium=_medium,
+  large=_large,
+}

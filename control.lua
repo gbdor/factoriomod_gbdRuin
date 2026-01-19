@@ -1,17 +1,17 @@
-require("ruins/ruins-index")
-
 local ruins_attached_to = {}
 local max_tick_attach_retry = nil
 
+
+local ruins_table = require("ruins/ruins-index")
+
 local function add_ruins_to_set(base_ruins)
-  -- Add the gbd ruins to the existing ruins.
-  for _, ruin in pairs(small_ruins) do
+  for _, ruin in pairs(ruins_table["small"]) do
     table.insert(base_ruins.small, ruin)
   end
-  for _, ruin in pairs(medium_ruins) do
+  for _, ruin in pairs(ruins_table["medium"]) do
     table.insert(base_ruins.medium, ruin)
   end
-  for _, ruin in pairs(large_ruins) do
+  for _, ruin in pairs(ruins_table["large"]) do
     table.insert(base_ruins.large, ruin)
   end
 
