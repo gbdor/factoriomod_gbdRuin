@@ -1,97 +1,37 @@
 local small_ruins = {
-  require("ruins/Blue-Chip-S"),
-  require("ruins/Con-Bot-S"),
-  require("ruins/Green-Chip-S"),
-  require("ruins/Red-Chip-S"),
-  require("ruins/Filter-Inserter-S"),
-  require("ruins/Power-S"),
 }
 local small_ruins_RPGsystem = {
-  require("ruins/Craft-Potion-S"),
-  require("ruins/Exp-Potion-S"),
-  require("ruins/Heal-Potion-S"),
-  require("ruins/Speed-Potion-S"),
-  require("ruins/Forget-Potion-S"),
 }
 local small_ruins_angelsrefining = {
-  require("ruins/Sludge-S"),
-  require("ruins/Sulfuric-Acid-S"),
 }
 local small_ruins_robotarmy = {
-  require("ruins/BattleBot-S"),
-  require("ruins/Clockwork-S"),
-  require("ruins/FlameBot-S"),
-  require("ruins/RocketBot-S"),
-  require("ruins/Terminator-S"),
 }
 local medium_ruins = {
-  require("ruins/AProvider-Box-M"),
-  require("ruins/Blue-Red-Chips-M"),
-  require("ruins/Buffer-Box-M"),
-  require("ruins/Con-Bot-M"),
-  require("ruins/Logi-Bot-M"),
-  require("ruins/Lube-M"),
-  require("ruins/Nuke-Rods-M"),
-  require("ruins/Provider-Box-M"),
-  require("ruins/Red-Green-Chips-M"),
-  require("ruins/Req-Box-M"),
-  require("ruins/Storage-Box-M"),
-  require("ruins/Inv-Bat-M"),
-  require("ruins/Inv-Solar-M"),
-  require("ruins/Inv-Modular-M"),
-  require("ruins/Inv-Lpd-M"),
-  require("ruins/Inv-Shield-M"),
-  require("ruins/Landfill-M"),
-  require("ruins/Flame-Science-M"),
 }
 local medium_ruins_RPGsystem = {
-  require("ruins/RPG-M"),
 }
 local medium_ruins_angelspetrochem = {
-  require("ruins/Air-Filter-M"),
-  require("ruins/Electrolyser-M"),
-  require("ruins/Gas-Refinery-M"),
 }
 local medium_ruins_angelsrefining = {
-  require("ruins/Barrels-M"),
-  require("ruins/Hydro-plant-M"),
-  require("ruins/Sulfuric-Acid-M"),
-  require("ruins/Washing-M"),
 }
 local medium_ruins_robotarmy = {
-  require("ruins/Droids-M"),
 }
 local medium_ruins_Aircraft = {
-  require("ruins/Cargo-Plane-M"),
 }
 local large_ruins = {
-  require("ruins/Blue-L"),
-  require("ruins/Mil-Tech-L"),
-  require("ruins/Reactor-L"),
-  require("ruins/Roboport-L"),
-  require("ruins/Inv-L"),
-  require("ruins/Ammo-Dump-L"),
-  require("ruins/Builder-Station-L"),
 }
 local large_ruins_RPGsystem = {
-  require("ruins/RPG-L"),
 }
 local large_ruins_angelspetrochem = {
-  require("ruins/Electric-Steam-L"),
 }
 local large_ruins_angelsrefining = {
-  require("ruins/Ore-Crush-Sort-L"),
-  require("ruins/Filtration-Unit-L"),
 }
 local large_ruins_angelssmelting = {
-  require("ruins/Casting-L"),
 }
 local large_ruins_angelsrefining_angelspetrochem = {
-  require("ruins/Crystalize4-L"),
-  require("ruins/Electrolyser-L"),
+
 }
 local large_ruins_RPGsystem_angelspetrochem = {
-  require("ruins/Lazors-L"),
 }
 
 local ruins_attached_to = {}
