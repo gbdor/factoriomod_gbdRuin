@@ -1,4 +1,6 @@
 local small_ruins = {
+  require("ruins/gbd-TEMPLATE"),
+
 }
 local small_ruins_RPGsystem = {
 }
