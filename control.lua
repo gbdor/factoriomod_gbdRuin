@@ -1,8 +1,160 @@
+local gbd_ruins = require("ruins/ruins-index")
 local ruins_attached_to = {}
 local max_tick_attach_retry = nil
 
 
-local ruins_table = require("ruins/ruins-index")
+
+-------------------------------
+--  HELPER FUNCTION: PrettyPrint
+-------------------------------
+
+local function pretty_print(tbl)
+    local MAX_DEPTH = 6
+    local MAX_LINES = 30
+
+    local visited = {}
+    local lines = {}
+    local line_count = 0
+
+    local function append(line, force)
+        if not force then
+            line_count = line_count + 1
+        end
+
+        if force or line_count <= MAX_LINES then
+            table.insert(lines, line)
+        elseif line_count == MAX_LINES + 1 then
+            table.insert(lines, "...")
+        end
+    end
+
+    local function contains_name(t, seen)
+        if type(t) ~= "table" then return false end
+        if seen[t] then return false end
+        seen[t] = true
+
+        if rawget(t, "name") ~= nil then
+            return true
+        end
+
+        for _, v in pairs(t) do
+            if contains_name(v, seen) then
+                return true
+            end
+        end
+        return false
+    end
+
+    local function recurse(t, depth, key_prefix)
+        if type(t) ~= "table" then
+            append(key_prefix .. tostring(t))
+            return
+        end
+
+        if visited[t] then
+            append(key_prefix .. "<circular reference>")
+            return
+        end
+        visited[t] = true
+
+        local indent = string.rep("  ", depth)
+        local child_indent = string.rep("  ", depth + 1)
+
+        local has_name = contains_name(t, {})
+
+        append(key_prefix .. "{", has_name)
+
+        -- Print name first if present
+        if rawget(t, "name") ~= nil then
+            append(child_indent .. "name = " .. tostring(t.name), true)
+        end
+
+        if depth < MAX_DEPTH then
+            for k, v in pairs(t) do
+                if k ~= "name" then
+                    local subkey_prefix = child_indent .. tostring(k) .. " = "
+                    recurse(v, depth + 1, subkey_prefix)
+                end
+            end
+        else
+            append(child_indent .. "...", has_name)
+        end
+
+        append(indent .. "}", has_name)
+    end
+
+    recurse(tbl, 0, "")
+    log(table.concat(lines, "\n"))
+end
+
+
+local function pretty_print_names_only(tbl)
+    local visited = {}
+    local lines = {}
+
+    local function append(line)
+        table.insert(lines, line)
+    end
+
+    -- Detect if subtree contains a "name"
+    local function contains_name(t, seen)
+        if type(t) ~= "table" then return false end
+        if seen[t] then return false end
+        seen[t] = true
+
+        if rawget(t, "name") ~= nil then
+            return true
+        end
+
+        for _, v in pairs(t) do
+            if contains_name(v, seen) then
+                return true
+            end
+        end
+        return false
+    end
+
+    local function recurse(t, depth, key_prefix)
+        if type(t) ~= "table" then return end
+
+        if visited[t] then
+            append(key_prefix .. "<circular reference>")
+            return
+        end
+        visited[t] = true
+
+        local indent = string.rep("  ", depth)
+        local child_indent = string.rep("  ", depth + 1)
+
+        local has_name = contains_name(t, {})
+        if not has_name then
+            return
+        end
+
+        append(key_prefix .. "{")
+
+        -- Print name if present
+        if rawget(t, "name") ~= nil then
+            append(child_indent .. "name = " .. tostring(t.name))
+        end
+
+        for k, v in pairs(t) do
+            if k ~= "name" then
+                local subkey_prefix = child_indent .. tostring(k) .. " = "
+                recurse(v, depth + 1, subkey_prefix)
+            end
+        end
+
+        append(indent .. "}")
+    end
+
+    recurse(tbl, 0, "")
+    log(table.concat(lines, "\n"))
+end
+
+
+-----------------------------------
+
 
 local function add_ruins_to_set(base_ruins)
   for _, ruin in pairs(ruins_table["small"]) do
