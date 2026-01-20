@@ -45,7 +45,9 @@ ensure_name_property() {
     local file="$1"
     local expected_name="$2"
 
-    # Use sed to insert or replace name property after first "{"
+    # Log to stderr
+    echo "Adding name '$expected_name' to file '$file'" >&2
+
     sed -i.bak -e "
         0,/{/{
             /{/{
@@ -78,7 +80,9 @@ canonical_path() {
 # --------------------------------------------------
 # START SCRIPT OUTPUT TO FILE
 # --------------------------------------------------
-: > "$OUTPUT_FILE"  # Empty output file first
+# Empty output file first
+: > "$OUTPUT_FILE"
+echo "Creating index file '$OUTPUT_FILE'" >&2
 
 # --------------------------------------------------
 # Process directories
