@@ -99,7 +99,7 @@ for dir in ./*/; do
     norm_dir="$(normalize "$raw_dir")"
 
     # Start Lua table
-    printf 'local %s = {\n' "$norm_dir" >> "$OUTPUT_FILE"
+    printf 'local _%s = {\n' "$norm_dir" >> "$OUTPUT_FILE"
 
     for file in "${lua_files[@]}"; do
         [ -r "$file" ] || { echo "warning: cannot read $file" >&2; continue; }

@@ -8,9 +8,50 @@ local max_tick_attach_retry = nil
 --  HELPER FUNCTION: PrettyPrint
 -------------------------------
 
-local function pretty_print(tbl)
+local function compact_single_element_tables(text)
+    local out = {}
+    local i = 1
+    local lines = {}
+
+    for line in text:gmatch("[^\n]+") do
+        table.insert(lines, line)
+    end
+
+    while i <= #lines do
+        local l1 = lines[i]
+        local l2 = lines[i+1]
+        local l3 = lines[i+2]
+
+        if l1 and l2 and l3
+           and l1:match("{%s*$")
+           and not l2:match("{")
+           and not l2:match("}")
+           and l3:match("^%s*}") then
+
+            -- Merge block into one line
+            local prefix = l1:match("^(.*){")
+            local inner = l2:match("^%s*(.-)%s*$")
+            local merged = prefix .. "{      " .. inner .. "    }"
+
+            table.insert(out, merged)
+            i = i + 3
+        else
+            table.insert(out, l1)
+            i = i + 1
+        end
+    end
+
+    return table.concat(out, "\n")
+end
+
+
+local function pretty_print(tbl, maxDepth, maxLines)
     local MAX_DEPTH = 6
     local MAX_LINES = 30
+
+    if maxDepth == nil then maxDepth=MAX_DEPTH end
+    if maxLines == nil then maxLines=MAX_LINES end
+
 
     local visited = {}
     local lines = {}
@@ -21,9 +62,9 @@ local function pretty_print(tbl)
             line_count = line_count + 1
         end
 
-        if force or line_count <= MAX_LINES then
+        if force or line_count <= maxLines then
             table.insert(lines, line)
-        elseif line_count == MAX_LINES + 1 then
+        elseif line_count == maxLines + 1 then
             table.insert(lines, "...")
         end
     end
@@ -69,7 +110,7 @@ local function pretty_print(tbl)
             append(child_indent .. "name = " .. tostring(t.name), true)
         end
 
-        if depth < MAX_DEPTH then
+        if depth < maxDepth then
             for k, v in pairs(t) do
                 if k ~= "name" then
                     local subkey_prefix = child_indent .. tostring(k) .. " = "
@@ -84,7 +125,7 @@ local function pretty_print(tbl)
     end
 
     recurse(tbl, 0, "")
-    log(table.concat(lines, "\n"))
+    log(compact_single_element_tables(table.concat(lines, "\n")))
 end
 
 
@@ -149,7 +190,42 @@ local function pretty_print_names_only(tbl)
     end
 
     recurse(tbl, 0, "")
-    log(table.concat(lines, "\n"))
+
+    local outputString = table.concat(lines, "\n")
+    log(compact_single_element_tables(outputString))
+end
+
+local function find_first_name(t, path, visited)
+    if type(t) ~= "table" then return nil end
+
+    visited = visited or {}
+    path = path or ""
+
+    if visited[t] then return nil end
+    visited[t] = true
+
+    -- Check current table first
+    if t.name ~= nil then
+        return path .. ".name = " .. tostring(t.name)
+    end
+    if t.nini ~= nil then
+        return path .. ".ruinpack_name = " .. tostring(t.ruinpack_name)
+    end
+
+    -- Recurse
+    for k, v in pairs(t) do
+        local subpath
+        if type(k) == "number" then
+            subpath = path .. "[" .. k .. "]"
+        else
+            subpath = path .. "." .. k
+        end
+
+        local r = find_first_name(v, subpath, visited)
+        if r then return r end
+    end
+
+    return nil
 end
 
 
@@ -157,15 +233,30 @@ end
 
 
 local function add_ruins_to_set(base_ruins)
-  for _, ruin in pairs(ruins_table["small"]) do
-    table.insert(base_ruins.small, ruin)
+
+  log("entering add_ruins_to_set")
+
+  log("")
+  log("ruins table from require")
+  pretty_print(gbd_ruins,2,10)
+
+
+  
+  for _, ruin in pairs(gbd_ruins["small"]) do
+    table.insert(base_ruins.small, {ruin.entities})
   end
-  for _, ruin in pairs(ruins_table["medium"]) do
-    table.insert(base_ruins.medium, ruin)
+  for _, ruin in pairs(gbd_ruins["medium"]) do
+    table.insert(base_ruins.medium, {ruin.entities})
   end
-  for _, ruin in pairs(ruins_table["large"]) do
-    table.insert(base_ruins.large, ruin)
+  for _, ruin in pairs(gbd_ruins["large"]) do
+    table.insert(base_ruins.large, {ruin.entities})
   end
+
+  log("")
+  log("dump ruins_table")
+  pretty_print(base_ruins,3,40)
+
+
 
   replace_entity_name_in_all_ruins(base_ruins, "sand-rock-big", "big-sand-rock")
   replace_entity_name_in_all_ruins(base_ruins, "rock-huge", "huge-rock")
@@ -177,8 +268,14 @@ local function add_ruins_to_set(base_ruins)
 end
 
 local function make_ruin_set()
+
+  log("entering make ruin set")
   -- Get the base ruin set of the AbandonedRuins mod. This creates a copy of that ruin set.
   local base_ruins = remote.call("AbandonedRuins", "get_ruin_set", "base") or {["small"] = {}, ["medium"] = {}, ["large"] = {}}
+
+  log ("base ruins = ")
+  pretty_print(base_ruins,2,10)
+  log("")
 
   add_ruins_to_set(base_ruins)
 
@@ -206,6 +303,9 @@ end
 
 -- Delayed attachment for mods later in mod order
 local function handle_on_tick(event)
+
+  log("entering handle on tick")
+
   if not max_tick_attach_retry then
     max_tick_attach_retry = event.tick + 1
   elseif event.tick > max_tick_attach_retry then
