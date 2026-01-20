@@ -12,7 +12,7 @@ MV_COMMAND=(mv --verbose)
 # Normalize strings (letters, digits, underscores only)
 # --------------------------------------------------
 normalize() {
-    sed 's/[^A-Za-z0-9_]/_/g' <<< "$1"
+    sed 's/[^A-Za-z0-9_\-]/_/g' <<< "$1"
 }
 
 
