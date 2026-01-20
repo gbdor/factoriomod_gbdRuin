@@ -1,6 +1,6 @@
 return
 {
-  name = "display",
+  name = "gbdRuins_ruins_medium_display",
   entities =
   {
     {"constant-combinator", {x = 1, y = -3}, {}},

@@ -1,6 +1,6 @@
 return
 {
-  name = "multi_incineraor",
+  name = "gbdRuins_ruins_medium_multi_incineraor",
   entities =
   {
     {"heat-pipe", {x = -4, y = -5.5}, {}},

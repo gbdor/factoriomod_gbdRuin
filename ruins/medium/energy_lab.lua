@@ -1,6 +1,6 @@
 return
 {
-  name = "energy_lab",
+  name = "gbdRuins_ruins_medium_energy_lab",
   entities =
   {
     {"lab", {x = -6.5, y = -6.5}, {}},

@@ -1,6 +1,6 @@
 return
 {
-  name = "depolluter",
+  name = "gbdRuins_ruins_medium_depolluter",
   entities =
   {
     {"pollutioncollector", {x = -1, y = -1.5}, {}},

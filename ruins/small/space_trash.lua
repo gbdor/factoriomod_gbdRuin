@@ -1,6 +1,6 @@
 return
 {
-  name = "space_trash",
+  name = "gbdRuins_ruins_small_space_trash",
   entities =
   {
     {"solar-panel", {x = -2.5, y = -5}, {}},

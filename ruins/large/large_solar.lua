@@ -1,6 +1,6 @@
 return
 {
-  name = "large_solar",
+  name = "gbdRuins_ruins_large_large_solar",
   entities =
   {
     {"steam-engine-POWER-PRIORITY-PRIMARY", {x = 11, y = -7}, {dir = "east", }},

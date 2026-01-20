@@ -70,19 +70,15 @@ ensure_name_property() {
 # --------------------------------------------------
 canonical_path() {
     local path="$1"
-    # Remove leading ./ if present
-    path="${path#./}"
-    # Collapse multiple slashes
-    path="$(echo "$path" | sed 's|//\+|/|g')"
+    path="${path#./}"              # Remove leading ./
+    path="$(echo "$path" | sed 's|//\+|/|g')"  # Collapse multiple slashes
     echo "$path"
 }
 
 # --------------------------------------------------
 # START SCRIPT OUTPUT TO FILE
 # --------------------------------------------------
-# Empty output file first
-: > "$OUTPUT_FILE"
-
+: > "$OUTPUT_FILE"  # Empty output file first
 
 # --------------------------------------------------
 # Process directories
@@ -107,7 +103,7 @@ for dir in ./*/; do
         dirpath="${file%/*}"
         fname="${file##*/}"
 
-        # Normalize base name once, as late as possible
+        # Normalize file basename
         norm="$(normalize "${fname%.lua}")"
         target="$dirpath/$norm.lua"
 
@@ -119,8 +115,32 @@ for dir in ./*/; do
             fi
         fi
 
-        # Ensure name property matches normalized file basename
-        ensure_name_property "$target" "$norm"
+        # --------------------------------------------------
+        # Compute last three directories from **full absolute path**
+        # --------------------------------------------------
+        abs_path="$(realpath "$target")"       # absolute path of the file
+        abs_dir="$(dirname "$abs_path")"      # directory containing the file
+
+        IFS='/' read -r -a path_parts <<< "$abs_dir"
+        len=${#path_parts[@]}
+
+        if [ $len -ge 3 ]; then
+            last_three="${path_parts[$len-3]}_${path_parts[$len-2]}_${path_parts[$len-1]}"
+        elif [ $len -eq 2 ]; then
+            last_three="${path_parts[$len-2]}_${path_parts[$len-1]}"
+        elif [ $len -eq 1 ]; then
+            last_three="${path_parts[0]}"
+        else
+            last_three=""
+        fi
+
+        last_three="$(normalize "$last_three")"
+
+        # Construct final name property
+        name_prop="${last_three}_${norm}"
+
+        # Ensure name property inside Lua table
+        ensure_name_property "$target" "$name_prop"
 
         # Construct relative path and normalize it
         rel_path="$BASE_DIR/$norm_dir/$norm"

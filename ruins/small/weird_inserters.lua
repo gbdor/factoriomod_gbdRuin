@@ -1,6 +1,6 @@
 return
 {
-  name = "weird_inserters",
+  name = "gbdRuins_ruins_small_weird_inserters",
   entities =
   {
     {"long-handed-inserter", {x = 0, y = -2}, {dir = "south", }},

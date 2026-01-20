@@ -1,6 +1,6 @@
 return
 {
-  name = "circle_pipe",
+  name = "gbdRuins_ruins_small_circle_pipe",
   entities =
   {
     {"pipe", {x = -1, y = -1}, {}},
