@@ -1,5 +1,6 @@
 return
 {
+  name = "heat_exchange",
   entities =
   {
     {"pipe-to-ground", {x = 4, y = -4}, {dir = "south", }},

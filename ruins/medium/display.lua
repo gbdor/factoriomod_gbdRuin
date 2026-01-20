@@ -1,5 +1,6 @@
 return
 {
+  name = "display",
   entities =
   {
     {"constant-combinator", {x = 1, y = -3}, {}},

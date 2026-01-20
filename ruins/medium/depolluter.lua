@@ -1,5 +1,6 @@
 return
 {
+  name = "depolluter",
   entities =
   {
     {"pollutioncollector", {x = -1, y = -1.5}, {}},

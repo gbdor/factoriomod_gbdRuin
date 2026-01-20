@@ -1,5 +1,6 @@
 return
 {
+  name = "large_solar",
   entities =
   {
     {"steam-engine-POWER-PRIORITY-PRIMARY", {x = 11, y = -7}, {dir = "east", }},

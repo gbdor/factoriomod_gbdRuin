@@ -1,5 +1,6 @@
 return
 {
+  name = "nuke_lab",
   entities =
   {
     {"transport-belt", {x = -5, y = -3}, {dir = "east", }},

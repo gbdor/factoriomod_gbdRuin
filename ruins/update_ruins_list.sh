@@ -5,17 +5,23 @@ set -o pipefail
 
 shopt -s nullglob
 
-BASE_DIR="."
+BASE_DIR="./ruins/"
+
+# --------------------------------------------------
+# Commands
+# --------------------------------------------------
 MV_COMMAND=(mv --verbose)
 
-
+# --------------------------------------------------
+# Normalize strings (letters, digits, underscores only)
+# --------------------------------------------------
 normalize() {
     sed 's/[^A-Za-z0-9_]/_/g' <<< "$1"
 }
 
 
 # --------------------------------------------------
-# mv wrapper: keeps output on stderr and captures it
+# Safe mv wrapper
 # --------------------------------------------------
 
 safe_mv() {
@@ -37,7 +43,54 @@ safe_mv() {
 }
 
 # --------------------------------------------------
+# Ensure "name" property inside Lua table (after first "{")
+# --------------------------------------------------
+ensure_name_property() {
+    local file="$1"
+    local expected_name="$2"
 
+    # Use sed to insert or replace name property after first "{"
+    sed -i.bak -e "
+        0,/{/{
+            /{/{
+                N
+                /\n\s*name\s*=/{
+                    # Replace existing name line
+                    s/\(\n\s*\)name\s*=.*$/\1name = \"$expected_name\",/
+                }
+                t done
+                # If no name line, insert it
+                s/{/{\n  name = \"$expected_name\",/
+                :done
+            }
+        }
+    " "$file"
+
+    rm -f "$file.bak"
+}
+
+# --------------------------------------------------
+# Canonicalize Lua require paths
+# --------------------------------------------------
+canonical_path() {
+    local path="$1"
+    # Remove leading ./ if present
+    path="${path#./}"
+    # Collapse multiple slashes
+    path="$(echo "$path" | sed 's|//\+|/|g')"
+    echo "$path"
+}
+
+# --------------------------------------------------
+# BEGIN SCRIPT OUTPUT
+# --------------------------------------------------
+
+# Static metadata at the very beginning
+printf 'local ruinpack_name="gbdruins",\n\n'
+
+# --------------------------------------------------
+# Process directories
+# --------------------------------------------------
 for dir in ./*/; do
 
     # Skip if no lua files
@@ -70,8 +123,15 @@ for dir in ./*/; do
             fi
         fi
 
+        # Ensure name property matches normalized file basename
+        ensure_name_property "$target" "$norm"
+
+        # Construct relative path and normalize it
+        rel_path="$BASE_DIR/$norm_dir/$norm"
+        rel_path="$(canonical_path "$rel_path")"
+
         # Output Lua require line
-        printf '  require("%s/%s/%s"),\n' "$BASE_DIR" "$norm_dir" "$norm"
+        printf '  require("%s"),\n' "$rel_path"
     done
 
     # Close Lua table

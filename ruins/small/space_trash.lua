@@ -1,5 +1,6 @@
 return
 {
+  name = "space_trash",
   entities =
   {
     {"solar-panel", {x = -2.5, y = -5}, {}},

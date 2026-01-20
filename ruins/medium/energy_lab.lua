@@ -1,5 +1,6 @@
 return
 {
+  name = "energy_lab",
   entities =
   {
     {"lab", {x = -6.5, y = -6.5}, {}},

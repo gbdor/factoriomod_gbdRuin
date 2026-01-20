@@ -1,5 +1,6 @@
 return
 {
+  name = "circle_pipe",
   entities =
   {
     {"pipe", {x = -1, y = -1}, {}},
