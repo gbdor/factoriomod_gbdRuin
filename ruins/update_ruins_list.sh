@@ -2,14 +2,10 @@
 set -u
 set -o pipefail
 
-
 shopt -s nullglob
 
 BASE_DIR="./ruins/"
-
-# --------------------------------------------------
-# Commands
-# --------------------------------------------------
+OUTPUT_FILE="ruins-index.lua"
 MV_COMMAND=(mv --verbose)
 
 # --------------------------------------------------
@@ -82,11 +78,11 @@ canonical_path() {
 }
 
 # --------------------------------------------------
-# BEGIN SCRIPT OUTPUT
+# START SCRIPT OUTPUT TO FILE
 # --------------------------------------------------
+# Empty output file first
+: > "$OUTPUT_FILE"
 
-# Static metadata at the very beginning
-printf 'local ruinpack_name="gbdruins",\n\n'
 
 # --------------------------------------------------
 # Process directories
@@ -103,7 +99,7 @@ for dir in ./*/; do
     norm_dir="$(normalize "$raw_dir")"
 
     # Start Lua table
-    printf 'local %s = {\n' "$norm_dir"
+    printf 'local %s = {\n' "$norm_dir" >> "$OUTPUT_FILE"
 
     for file in "${lua_files[@]}"; do
         [ -r "$file" ] || { echo "warning: cannot read $file" >&2; continue; }
@@ -131,9 +127,19 @@ for dir in ./*/; do
         rel_path="$(canonical_path "$rel_path")"
 
         # Output Lua require line
-        printf '  require("%s"),\n' "$rel_path"
+        printf '  require("%s"),\n' "$rel_path" >> "$OUTPUT_FILE"
     done
 
     # Close Lua table
-    printf '}\n\n'
+    printf '}\n\n' >> "$OUTPUT_FILE"
 done
+
+
+# Footer
+printf 'return {
+  ruinpack_name="gbdruins",  
+  small=_small,
+  medium=_medium,
+  large=_large,
+}\n\n'  >> "$OUTPUT_FILE"
+

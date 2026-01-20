@@ -1,5 +1,3 @@
-local ruinpack_name="gbdruins",
-
 local large = {
   require("ruins/large/large_solar"),
 }
@@ -18,5 +16,12 @@ local small = {
   require("ruins/small/circle_pipe"),
   require("ruins/small/space_trash"),
   require("ruins/small/weird_inserters"),
+}
+
+return {
+  ruinpack_name="gbdruins",  
+  small=_small,
+  medium=_medium,
+  large=_large,
 }
 
