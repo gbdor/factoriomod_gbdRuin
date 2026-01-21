@@ -1,0 +1,31 @@
+return
+{
+  name = "gbdRuins_ruins_medium_multi_incineraor",
+  entities =
+  {
+    {"heat-pipe", {x = -4, y = -5.5}, {}},
+    {"heat-pipe", {x = -2, y = -5.5}, {}},
+    {"heat-pipe", {x = -3, y = -5.5}, {}},
+    {"heat-pipe", {x = -1, y = -5.5}, {}},
+    {"heat-pipe", {x = -4, y = -4.5}, {}},
+    {"heat-pipe", {x = -4, y = -3.5}, {}},
+    {"iron-chest", {x = -2, y = -4.5}, {}},
+    {"heat-pipe", {x = -3, y = -3.5}, {}},
+    {"heat-pipe", {x = -2, y = -3.5}, {}},
+    {"heat-pipe", {x = -1, y = -3.5}, {}},
+    {"heat-pipe", {x = -4, y = -1.5}, {}},
+    {"iron-chest", {x = -3, y = -2.5}, {}},
+    {"heat-pipe", {x = -2, y = -1.5}, {}},
+    {"heat-pipe", {x = -3, y = -1.5}, {}},
+    {"heat-pipe", {x = -1, y = -2.5}, {}},
+    {"heat-pipe", {x = -1, y = -1.5}, {}},
+    {"heat-pipe", {x = -4, y = -0.5}, {}},
+    {"toxic-incinerator", {x = -4, y = 2.5}, {}},
+    {"recycler", {x = 0.5, y = 1}, {dir = "west", }},
+    {"bulk-inserter", {x = 3, y = 1.5}, {dir = "east", }},
+    {"requester-chest", {x = 4, y = 1.5}, {items = {{count = 6, name = "cb_alien_cold_extract-barrel", quality = "normal"}, {count = 10, name = "toxic-sludge-barrel", quality = "normal"}}, }},
+    {"recycler", {x = 0.5, y = 4}, {dir = "west", }},
+    {"bulk-inserter", {x = 3, y = 3.5}, {dir = "east", }},
+    {"requester-chest", {x = 4, y = 3.5}, {}},
+  },
+}
