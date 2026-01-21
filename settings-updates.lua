@@ -1,5 +1,5 @@
 -- This mod's ruin set name
-local RUN_SET_NAME = "base"
+local RUN_SET_NAME = "gbdRuins"
 
 -- Get core's utilities
 local utils = require("__AbandonedRuins_updated_fork__/lua/utilities")
