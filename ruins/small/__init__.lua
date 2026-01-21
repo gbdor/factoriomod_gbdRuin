@@ -4,7 +4,9 @@
 local ruins = {}
 
 for _, name in pairs({
-  "buffer",
+  "circle_pipe",
+  "space_trash",
+  "weird_inserters",
 }) do
     if debug_log then log(string.format("Loading name=%s ...", name)) end
 

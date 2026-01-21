@@ -4,7 +4,7 @@
 local ruins = {}
 
 for _, name in pairs({
-  "walledOrchard",
+  "large_solar",
 }) do
     if debug_log then log(string.format("Loading name=%s ...", name)) end
 
