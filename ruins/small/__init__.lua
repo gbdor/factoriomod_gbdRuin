@@ -4,8 +4,15 @@
 local ruins = {}
 
 for _, name in pairs({
+  "beacons",
   "circle_pipe",
+  "combinator",
+  "copper_mine",
+  "pipeline",
+  "roboport_with_breaker",
+  "solo_furnaces",
   "space_trash",
+  "wall_section",
   "weird_inserters",
 }) do
     if debug_log then log(string.format("Loading name=%s ...", name)) end
